@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plataforma de trámites FCI · Proyecto integrador UNACAR</title>
+  <meta name="description" content="Proyecto integrador de Ingeniería en Diseño Multimedia: una plataforma web que reúne en un solo lugar los trámites de la Facultad de Ciencias de la Información de la UNACAR, explicados paso a paso.">
+  <meta property="og:title" content="Plataforma de trámites FCI">
+  <meta property="og:description" content="Los trámites de la FCI, explicados paso a paso y pensados desde el estudiante.">
+  <meta property="og:image" content="assets/img/tramites-escritorio.webp">
+  <meta name="theme-color" content="#0a1d5e">
+  <link rel="icon" href="assets/brand/fci-mark.png">
+  <link rel="preload" href="assets/fonts/exo-2-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261203043607">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="tricolor"></div>
+    <nav class="nav wrap" aria-label="Principal">
+      <a class="brand" href="index.html" aria-label="Inicio, Plataforma FCI">
+        <img src="assets/brand/fci-mark.png" alt="" width="40" height="40">
+        <span>Plataforma FCI<small>Proyecto integrador · IDM</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="menu">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="proyecto.html">El proyecto</a>
+        <a href="avances.html">Avances</a>
+        <a href="equipo.html">Equipo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <div class="hero-grid wrap">
+        <div>
+          <a class="pill-live" href="https://forms.gle/aiiGcy8tdk5QoPRK8" data-link="formulario" target="_blank" rel="noopener"><i aria-hidden="true"></i>Cuestionario abierto: responde y ayúdanos a llegar a 60<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="eyebrow">Proyecto integrador · Ingeniería en Diseño Multimedia</p>
+          <p class="muted">Facultad de Ciencias de la Información · Universidad Autónoma del Carmen</p>
+          <h1>Los trámites de la FCI, explicados <span class="hl">paso a paso.</span></h1>
+          <p class="lead">Una plataforma web que reúne en un solo lugar qué hacer, en qué orden, con qué documentos y a dónde ir. Pensada desde el estudiante, sin cuentas ni inicio de sesión.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#pitch">Ver el pitch</a>
+            <a class="btn btn-ghost" href="proyecto.html">Conocer el proyecto</a>
+          </div>
+          <p class="hero-note">Hoy es un prototipo. La entrega de la plataforma completa está prevista para mayo de 2027.</p>
+        </div>
+        <div class="hero-visual">
+          <figure class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><b>Prototipo · Trámites paso a paso</b></div>
+            <img src="assets/img/tramites-escritorio.webp" width="1400" height="856" alt="Pantalla del prototipo: la sección Trámites paso a paso con el trámite de Servicio Social abierto, sus cinco pasos numerados, los documentos requeridos y el directorio de la facultad." fetchpriority="high">
+          </figure>
+          <span class="float-badge b1" aria-hidden="true"><i>1</i>Pasos en orden</span>
+          <span class="float-badge b2" aria-hidden="true"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Documentos a la primera</span>
+          <span class="float-badge b3" aria-hidden="true"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11z"/></svg></i>Croquis de la facultad</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" role="group" aria-label="Trámites que reunirá la plataforma">
+      <ul class="marquee-track">
+        <li>Reinscripción</li><li>Seguro facultativo del IMSS</li><li>Actividades de formación integral</li><li>Servicio social</li><li>Prácticas profesionales</li><li>Titulación</li>
+      </ul>
+      <ul class="marquee-track" aria-hidden="true">
+        <li>Reinscripción</li><li>Seguro facultativo del IMSS</li><li>Actividades de formación integral</li><li>Servicio social</li><li>Prácticas profesionales</li><li>Titulación</li>
+      </ul>
+    </div>
+
+    <section class="section" aria-labelledby="problema">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent idm"></span>
+          <h2 id="problema">La información existe, pero nadie sabe dónde encontrarla</h2>
+          <p class="lead">Cada semestre, una nueva generación vuelve a preguntar lo mismo: dónde se entrega, qué documentos llevar y hasta cuándo hay plazo. Las respuestas están repartidas en cuatro lugares distintos.</p>
+        </div>
+        <div class="funnel">
+          <ul class="chips" aria-label="Dónde está hoy la información">
+            <li class="chip">Sitios institucionales que remiten a otros portales</li>
+            <li class="chip">Publicaciones en redes sociales</li>
+            <li class="chip">Avisos impresos en la facultad</li>
+            <li class="chip">Pláticas de pasillo entre compañeros</li>
+          </ul>
+          <svg class="funnel-arrow" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <div class="one-place">
+            <h3>Un solo lugar, con la misma ficha para cada trámite</h3>
+            <ul>
+              <li>Requisitos y documentos</li>
+              <li>Pasos en orden, con diagrama de flujo</li>
+              <li>Plazos y oficina responsable</li>
+              <li>Croquis para llegar y contacto</li>
+              <li>Fecha de última validación</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="claves">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent"></span>
+          <h2 id="claves">Cuatro decisiones que la distinguen</h2>
+        </div>
+        <ul class="keys">
+          <li>
+            <span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+            <div><h3>Al menos ocho trámites de toda la carrera</h3><p>De la reinscripción y el seguro facultativo al servicio social, las prácticas y la titulación.</p></div>
+          </li>
+          <li>
+            <span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+            <div><h3>Organizados por etapa de la carrera</h3><p>Cada estudiante ve primero lo que le toca: al ingresar, a media carrera o al egresar.</p></div>
+          </li>
+          <li>
+            <span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.600-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><h3>Diagramas de flujo y croquis de oficinas</h3><p>El proceso se ve completo de un vistazo, y también el camino a la ventanilla correcta.</p></div>
+          </li>
+          <li>
+            <span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><h3>Información validada con cada área</h3><p>Cada ficha mostrará la fecha en que su área responsable la revisó por última vez.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="pitch" aria-labelledby="pitch-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent isc"></span>
+          <h2 id="pitch-titulo">El proyecto en cuatro minutos</h2>
+          <p class="lead">El problema, la solución, lo que nos distingue y lo que necesitamos de ti, contado por el equipo.</p>
+        </div>
+        <div class="video" data-video>
+          <div class="video-wait">
+            <div>
+              <span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <strong>El pitch en video se publica el 7 de diciembre de 2026</strong>
+              <span>Mientras tanto, conoce la propuesta en la sección El proyecto.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="cifras">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent prof"></span>
+          <h2 id="cifras">El alcance, en números</h2>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>8</b><span>trámites como mínimo, cada uno con la misma ficha</span></div>
+          <div class="stat"><b>3</b><span>programas de licenciatura: IDM, ISC e ITCC</span></div>
+          <div class="stat"><b>11</b><span>sitios, aplicaciones e investigaciones revisados</span></div>
+          <div class="stat"><b>8 de 60</b><span>respuestas del cuestionario diagnóstico, que sigue abierto</span></div>
+          <div class="stat"><b>2</b><span>rondas de pruebas de usabilidad con estudiantes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="participa">
+      <div class="wrap">
+        <div class="cta">
+          <svg class="ribbons" viewBox="0 0 600 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M40 470 C 160 360, 120 220, 260 180 S 470 210, 580 60" stroke="#f4c20d" stroke-width="34" stroke-linecap="round" opacity="0.55"/>
+            <path d="M120 520 C 230 410, 260 300, 380 280 S 560 300, 640 170" stroke="#1c95d8" stroke-width="26" stroke-linecap="round" opacity="0.5"/>
+            <path d="M260 560 C 330 470, 420 420, 500 420 S 620 380, 660 300" stroke="#e8423f" stroke-width="20" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+          <h2 id="participa">Para terminarla necesitamos dos cosas</h2>
+          <div class="cta-grid" style="margin-top:2rem">
+            <div class="ask">
+              <h3>Si eres estudiante de la FCI</h3>
+              <p>Responde el cuestionario diagnóstico: cuéntanos qué trámite te costó más y qué consejo le darías a alguien que va empezando. Es anónimo y toma unos 15 minutos.</p>
+              <div class="meter" role="img" aria-label="8 de 60 respuestas reunidas">
+                <div class="meter-bar"><i style="--v:13.33%"></i></div>
+                <p class="meter-label"><b>8</b> de 60 respuestas. El cuestionario sigue abierto.</p>
+              </div>
+              <a class="btn btn-accent" href="https://forms.gle/aiiGcy8tdk5QoPRK8" data-link="formulario" target="_blank" rel="noopener">Responder el cuestionario<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="ask">
+              <h3>Si atiendes un trámite</h3>
+              <p>Ayúdanos a validar la información de tu área. Una fuente confiable significa menos preguntas repetidas en ventanilla.</p>
+              <a class="btn btn-light" href="equipo.html#contacto">Escribir al equipo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="tricolor"></div>
+    <div class="footer-grid wrap">
+      <div>
+        <img class="logo" src="assets/brand/fci-logo-white.png" alt="Facultad de Ciencias de la Información" width="220" height="99">
+        <p style="margin-top:1.25rem;max-width:24rem">Proyecto integrador de Proyecto Multimedia I. Universidad Autónoma del Carmen, Ciudad del Carmen, Campeche.</p>
+      </div>
+      <nav aria-label="Secciones">
+        <p class="title">Secciones</p>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="proyecto.html">El proyecto</a></li>
+          <li><a href="avances.html">Avances y entregables</a></li>
+          <li><a href="equipo.html">Equipo y contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="title">Equipo</p>
+        <ul>
+          <li>Arthemisa Nicte Ha Nettel Cabello</li>
+          <li>Fátima Gisell Castellanos Flores</li>
+          <li>Asesor: Dr. César Octavio Guerra Guerrero</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-end">Diciembre de 2026 · <a href="equipo.html#creditos">Créditos y declaración de uso de IA</a></p>
+  </footer>
+
+  <script src="assets/config.js?v=20261203043607"></script>
+  <script src="assets/site.js?v=20261203043607"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El proyecto · Plataforma de trámites FCI</title>
+  <meta name="description" content="Problema, propuesta, objetivos y alcances de la plataforma web de orientación en trámites académico-administrativos para estudiantes de la FCI de la UNACAR.">
+  <meta name="theme-color" content="#0a1d5e">
+  <link rel="icon" href="assets/brand/fci-mark.png">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261203043607">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="tricolor"></div>
+    <nav class="nav wrap" aria-label="Principal">
+      <a class="brand" href="index.html" aria-label="Inicio, Plataforma FCI">
+        <img src="assets/brand/fci-mark.png" alt="" width="40" height="40">
+        <span>Plataforma FCI<small>Proyecto integrador · IDM</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="proyecto.html" aria-current="page">El proyecto</a>
+        <a href="avances.html">Avances</a>
+        <a href="equipo.html">Equipo</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <header class="page-head">
+      <svg class="ribbons" viewBox="0 0 600 500" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M40 470 C 160 360, 120 220, 260 180 S 470 210, 580 60" stroke="#f4c20d" stroke-width="34" stroke-linecap="round" opacity="0.55"/>
+        <path d="M120 520 C 230 410, 260 300, 380 280 S 560 300, 640 170" stroke="#1c95d8" stroke-width="26" stroke-linecap="round" opacity="0.35"/>
+        <path d="M290 420 C 350 360, 410 335, 470 328 S 560 305, 620 262" stroke="#e8423f" stroke-width="20" stroke-linecap="round" opacity="0.45"/>
+      </svg>
+      <div class="wrap">
+        <span class="accent idm"></span>
+        <h1>El proyecto</h1>
+        <p class="lead">Plataforma web de orientación en trámites académico-administrativos para estudiantes de la Facultad de Ciencias de la Información de la UNACAR.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="problema">
+      <div class="wrap split">
+        <div class="prose">
+          <span class="accent isc"></span>
+          <h2 id="problema">El problema</h2>
+          <p style="margin-top:1.25rem">A lo largo de su carrera, los estudiantes de la FCI completan trámites con requisitos, plazos y oficinas distintas: la reinscripción de cada ciclo, el seguro facultativo del IMSS, las actividades de formación integral, el servicio social, las prácticas profesionales y la titulación.</p>
+          <p>La información para hacerlos existe, pero está dispersa entre sitios institucionales, redes sociales, avisos impresos y consultas personales. No falta información: falta un canal único, vigente y comprensible desde la perspectiva del estudiante.</p>
+          <p>El resultado son documentos con errores, plazos vencidos y vueltas entre oficinas, además de un personal administrativo que responde las mismas preguntas cada periodo.</p>
+        </div>
+        <div class="stats" style="grid-template-columns:1fr">
+          <div class="stat"><b>2 a 3 meses</b><span>llegó a tardar la liberación del servicio social en una facultad de la UANL antes de simplificar el procedimiento (Hernández-Ortega et al., 2019).</span></div>
+          <div class="stat"><b>17.2 %</b><span>de los usuarios del sitio de una universidad ecuatoriana reportó dificultades para acceder a los contenidos (Vidaurre Alanes et al., 2025).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="propuesta">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent"></span>
+          <h2 id="propuesta">La propuesta</h2>
+          <p class="lead">Una plataforma web responsiva, informativa y de acceso libre, que organiza los trámites por categoría y por etapa de la carrera. Todos comparten la misma ficha.</p>
+        </div>
+        <div class="split wide-right">
+          <ol class="steps">
+            <li><strong>En qué consiste y a quién aplica</strong>Una explicación breve, en lenguaje claro.</li>
+            <li><strong>Requisitos y documentos</strong>La lista completa, para llegar con todo a la primera.</li>
+            <li><strong>Pasos en diagrama de flujo</strong>El proceso en orden, con sus plazos.</li>
+            <li><strong>Oficina responsable y croquis</strong>Con quién ir, dónde está y cómo contactarle.</li>
+            <li><strong>Formatos oficiales y fecha de validación</strong>Enlaces a los documentos y la última revisión del área.</li>
+          </ol>
+          <figure class="shot">
+            <img src="assets/img/ficha-tramite.webp" width="1400" height="1157" loading="lazy" alt="Ficha del trámite de Servicio Social en el prototipo: cinco pasos numerados en una línea vertical, la lista de documentos (kárdex, carta de aceptación y reportes de horas) y la coordinación a la que hay que acudir.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="explora">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent prof"></span>
+          <h2 id="explora">Lo que ya explora el prototipo</h2>
+          <p class="lead">Además de las fichas, la primera versión navegable incluye un buscador, el directorio, consejos de otros estudiantes y un croquis del edificio. También explora secciones de vida estudiantil: mapa curricular, clubes y eventos.</p>
+        </div>
+        <div class="split">
+          <figure class="shot">
+            <img src="assets/img/croquis.webp" width="1400" height="912" loading="lazy" alt="Croquis en tres dimensiones del edificio de la facultad, con sus cuatro pisos, un selector de origen y destino y la lista de salas por planta.">
+          </figure>
+          <figure class="shot">
+            <img src="assets/img/tips.webp" width="980" height="1100" loading="lazy" alt="Sección de consejos del prototipo, con mensajes de ejemplo en forma de burbujas de chat sobre el seguro, las constancias de AFI, el servicio social, la baja de materias y el inglés.">
+          </figure>
+        </div>
+        <p class="note" style="margin-top:1.25rem">Los textos de las capturas son contenido de ejemplo del prototipo; la información definitiva se validará con cada área responsable.</p>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="objetivos">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent idm"></span>
+          <h2 id="objetivos">Objetivos</h2>
+        </div>
+        <div class="goal">
+          <h3>Objetivo general</h3>
+          <p style="margin-top:.75rem">Desarrollar una plataforma web de información sobre trámites académico-administrativos para los estudiantes de licenciatura de la FCI, con una arquitectura de información y una interfaz validadas con usuarios, que les permita consultar de forma autónoma los requisitos, pasos, plazos y dependencias responsables de cada trámite.</p>
+        </div>
+        <div class="cards five" style="margin-top:1.5rem">
+          <div class="card"><span class="num">1</span><h3>Analizar</h3><p>Las necesidades de información de los estudiantes, con un cuestionario en línea, validado con el alfa de Cronbach, y entrevistas a las áreas responsables.</p></div>
+          <div class="card"><span class="num">2</span><h3>Diseñar</h3><p>La arquitectura de información y la interfaz, con sesiones de card sorting y prototipos de baja y alta fidelidad.</p></div>
+          <div class="card"><span class="num">3</span><h3>Producir</h3><p>Los contenidos multimedia: guías paso a paso, diagramas de flujo, croquis y listas de requisitos.</p></div>
+          <div class="card"><span class="num">4</span><h3>Construir</h3><p>La plataforma web responsiva, con control de versiones, lista para instalarse en un sitio dedicado.</p></div>
+          <div class="card"><span class="num">5</span><h3>Evaluar</h3><p>La usabilidad con pruebas piloto en las que participan estudiantes de los tres programas.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="alcances">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent"></span>
+          <h2 id="alcances">Alcances y limitaciones</h2>
+        </div>
+        <div class="split" style="align-items:start">
+          <div>
+            <h3>Lo que sí incluye</h3>
+            <ul class="checks" style="margin-top:1.25rem">
+              <li>Estudiantes de licenciatura de los tres programas: ISC, IDM e ITCC.</li>
+              <li>Al menos ocho trámites, priorizados con el cuestionario diagnóstico.</li>
+              <li>Buscador interno, navegación por categorías y preguntas frecuentes.</li>
+              <li>Como complemento, secciones de vida estudiantil: mapa curricular, hardware recomendado, eventos, clubes, consejos y proyectos de estudiantes («Hecho en la FCI»).</li>
+              <li>Sitio responsivo de 360 a 1920 píxeles, con el nivel AA de las WCAG 2.2 como referencia.</li>
+              <li>Cuestionario a por lo menos 20 estudiantes por programa y entrevistas en tres áreas.</li>
+              <li>Pruebas de usabilidad con nueve estudiantes, en dos rondas.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Lo que queda fuera</h3>
+            <ul class="checks limits" style="margin-top:1.25rem">
+              <li>No se realizan trámites en línea: la plataforma informa y enlaza a los sistemas oficiales.</li>
+              <li>No hay inicio de sesión ni manejo de datos personales.</li>
+              <li>Los contenidos son válidos a la fecha de validación con cada área.</li>
+              <li>El servidor y el dominio de publicación los define el asesor del proyecto.</li>
+              <li>Las muestras son no probabilísticas: los resultados describen a la FCI.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" aria-labelledby="diferencial">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="accent isc"></span>
+          <h2 id="diferencial">¿Esto no existe ya?</h2>
+          <p class="lead">Revisamos once trabajos: cinco productos publicados y seis investigaciones. Los tres productos más cercanos cubren solo una parte de la combinación que proponemos.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla comparativa, desplazable en pantallas pequeñas">
+          <table>
+            <caption>Sí = presenta la característica; Parcial = de forma limitada; No = no la presenta. Resumen de la Tabla 10 del anteproyecto. Elaboración propia.</caption>
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left">Característica</th>
+                <th scope="col">Trámites escolares, UV</th>
+                <th scope="col">FACICO, UV</th>
+                <th scope="col">SIAE, UNAM</th>
+                <th scope="col" class="col-own">Plataforma FCI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Nivel de facultad</th><td><span class="no">No</span></td><td><span class="yes">Sí</span></td><td><span class="no">No</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Varios trámites en un sitio</th><td><span class="yes">Sí</span></td><td><span class="part">Parcial</span></td><td><span class="part">Parcial</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Requisitos y pasos</th><td><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td><td><span class="part">Parcial</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Organización por etapa de la carrera</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Diagramas de flujo</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Croquis de oficinas</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Buscador</th><td><span class="yes">Sí</span></td><td><span class="no">No</span></td><td><span class="yes">Sí</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Sin inicio de sesión</th><td><span class="yes">Sí</span></td><td><span class="yes">Sí</span></td><td><span class="part">Parcial</span></td><td class="col-own">Sí</td></tr>
+              <tr><th scope="row">Evaluado con estudiantes</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="col-own">Sí</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lead" style="margin-top:2rem">El valor no está en la tecnología, sino en organizar la información desde el estudiante.</p>
+        <div class="actions" style="margin-top:1.5rem">
+          <a class="btn btn-primary" href="avances.html">Ver avances y entregables</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-top:0">
+    <div class="tricolor"></div>
+    <div class="footer-grid wrap">
+      <div>
+        <img class="logo" src="assets/brand/fci-logo-white.png" alt="Facultad de Ciencias de la Información" width="220" height="99">
+        <p style="margin-top:1.25rem;max-width:24rem">Proyecto integrador de Proyecto Multimedia I. Universidad Autónoma del Carmen, Ciudad del Carmen, Campeche.</p>
+      </div>
+      <nav aria-label="Secciones">
+        <p class="title">Secciones</p>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="proyecto.html">El proyecto</a></li>
+          <li><a href="avances.html">Avances y entregables</a></li>
+          <li><a href="equipo.html">Equipo y contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="title">Equipo</p>
+        <ul>
+          <li>Arthemisa Nicte Ha Nettel Cabello</li>
+          <li>Fátima Gisell Castellanos Flores</li>
+          <li>Asesor: Dr. César Octavio Guerra Guerrero</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-end">Diciembre de 2026 · <a href="equipo.html#creditos">Créditos y declaración de uso de IA</a></p>
+  </footer>
+
+  <script src="assets/config.js?v=20261203043607"></script>
+  <script src="assets/site.js?v=20261203043607"></script>
+</body>
+</html>
