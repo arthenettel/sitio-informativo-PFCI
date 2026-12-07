@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Presentación ejecutiva · Plataforma FCI</title>
+<!-- 12 láminas de 1920 × 1080 px. Una idea por lámina.
+     En pantalla se abre en modo presentación animada (deck.css y deck.js): flechas o clic para avanzar, F para pantalla completa.
+     Con ?imprimir al final de la dirección se ven las 12 láminas estáticas. Exportar a PDF: herramientas/exportar.ps1
+     Este archivo se genera con herramientas/generar_presentacion.py -->
+<style>
+@font-face { font-family: "Exo 2"; src: url("../assets/fonts/exo-2-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+@page { size: 1920px 1080px; margin: 0; }
+:root { --bg: #f4f8fc; --sky: #e3f1fb; --sky-2: #c9e5f7; --ink: #0a1d5e; --royal: #17398f; --body: #2b3a5c; --muted: #56658a; --line: #d8e2ef;
+  --idm: #f4c20d; --isc: #e8423f; --itcc: #1c95d8; --prof: #8cc63f; --mono: "Cascadia Mono", Consolas, "Courier New", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #cfd8e6; font-family: "Atkinson Hyperlegible", sans-serif; color: var(--body); font-size: 34px; line-height: 1.4; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, .d { font-family: "Exo 2", sans-serif; color: var(--ink); }
+em { font-style: normal; }
+
+.slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); padding: 100px 110px 100px; display: flex; flex-direction: column; page-break-after: always; break-after: page; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+@media screen { .slide { margin: 24px auto; box-shadow: 0 20px 50px -20px rgb(10 29 94 / .4); } }
+.slide > * { position: relative; z-index: 2; }
+.navy { background: var(--ink); color: rgb(255 255 255 / .88); }
+.navy h1, .navy h2, .navy h3, .navy .d { color: #fff; }
+.n { position: absolute !important; right: 110px; bottom: 44px; font-family: var(--mono); font-weight: 700; color: var(--muted); font-size: 22px; z-index: 5 !important; }
+.n::before { content: "0x"; opacity: .5; }
+.mark { position: absolute !important; left: 110px; bottom: 36px; height: 44px; display: flex; align-items: center; gap: 14px; font-family: "Exo 2", sans-serif; font-weight: 700; color: var(--muted); font-size: 22px; z-index: 5 !important; }
+.mark img { height: 44px; }
+.navy .mark, .navy .n { color: rgb(255 255 255 / .6); }
+
+/* ---------- Piezas de la línea gráfica */
+.band { position: absolute !important; z-index: 0 !important; left: -5%; width: 110%; height: 250px; transform: skewY(-24deg); transform-origin: right top; }
+.band.y { background: var(--idm); } .band.b { background: var(--itcc); } .band.r { background: var(--isc); }
+.band.soft { background: var(--sky); } .band.soft2 { background: var(--sky-2); } .band.deep { background: var(--royal); }
+.trace { position: absolute !important; z-index: 1 !important; fill: none; stroke: rgb(255 255 255 / .17); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.trace circle, .trace rect { fill: rgb(255 255 255 / .17); stroke: none; }
+.trace.ink { stroke: var(--sky-2); } .trace.ink circle, .trace.ink rect { fill: var(--sky-2); }
+.bars { position: absolute !important; z-index: 1 !important; display: grid; gap: 14px; }
+.bars span { display: flex; gap: 12px; }
+.bars i { height: 20px; border-radius: 4px; background: rgb(255 255 255 / .15); }
+.bars i.b { background: var(--itcc); opacity: .7; } .bars i.y { background: var(--idm); opacity: .8; }
+.bars.ink i { background: var(--sky-2); } .bars.ink i.b { background: var(--itcc); opacity: .45; }
+.char { position: absolute !important; z-index: 3 !important; max-width: none; filter: drop-shadow(0 18px 18px rgb(10 29 94 / .28)); }
+.sticker { background: #fff; border-radius: 28px; box-shadow: 0 22px 44px -18px rgb(4 12 46 / .55); }
+.accent { display: block; width: 96px; height: 10px; border-radius: 99px; background: var(--idm); margin-bottom: 26px; }
+.accent.b { background: var(--itcc); } .accent.r { background: var(--isc); } .accent.g { background: var(--prof); }
+.kick { font-family: var(--mono); font-size: 24px; font-weight: 700; color: var(--itcc); letter-spacing: 1px; margin-bottom: 14px; }
+.navy .kick { color: var(--idm); }
+h2 { font-size: 78px; font-weight: 800; line-height: 1.02; letter-spacing: -2px; max-width: 1500px; }
+.sub { margin-top: 24px; font-size: 36px; line-height: 1.35; max-width: 1200px; }
+.cols { display: grid; gap: 72px; align-items: center; flex: 1; }
+.c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); }
+.ref { font-size: 19px; line-height: 1.45; color: var(--muted); }
+.ref i { font-style: italic; }
+.navy .ref { color: rgb(255 255 255 / .6); }
+.pills { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.pills span { padding: 10px 26px; border-radius: 99px; background: var(--ink); color: #fff; font-family: "Exo 2", sans-serif; font-weight: 700; font-size: 28px; }
+.pills span:nth-child(2) { background: var(--itcc); } .pills span:nth-child(3) { background: var(--idm); color: var(--ink); }
+
+/* ---------- 1. Portada */
+.cover { padding-top: 76px; }
+.logo-pill { display: inline-flex; align-items: center; gap: 34px; align-self: flex-start; padding: 18px 34px; border-radius: 99px; background: #fff; box-shadow: 0 16px 32px -14px rgb(4 12 46 / .6); }
+.logo-pill img { height: 74px; } .logo-pill img.u { height: 64px; } .logo-pill img.i { height: 60px; }
+.cover .kick { margin-top: 54px; font-size: 26px; }
+.cover h1 { font-size: 108px; font-weight: 800; line-height: .98; letter-spacing: -3.5px; max-width: 900px; color: #fff; }
+.cover h1 em { color: var(--idm); }
+.cover .official { margin-top: 30px; font-size: 29px; max-width: 640px; line-height: 1.32; color: rgb(255 255 255 / .82); }
+.authors { position: absolute !important; left: 110px; bottom: 60px; display: flex; gap: 34px; padding: 18px 34px 18px 20px; font-size: 19px; color: var(--muted); z-index: 4 !important; }
+.authors p { display: flex; align-items: center; gap: 14px; }
+.authors img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; border: 5px solid var(--idm); }
+.authors p:nth-child(2) img { border-color: var(--itcc); } .authors p:nth-child(3) img { border-color: var(--isc); }
+.authors b { display: block; font-family: "Exo 2", sans-serif; color: var(--ink); font-size: 23px; line-height: 1.15; max-width: 250px; }
+
+/* ---------- 2. Chat en el teléfono */
+.phone { justify-self: center; width: 590px; height: 820px; border: 16px solid var(--ink); border-radius: 70px; background: #fff; display: flex; flex-direction: column; overflow: hidden; transform: rotate(3deg); box-shadow: 0 50px 70px -40px rgb(10 29 94 / .6); }
+.phone-top { display: flex; align-items: center; gap: 18px; padding: 26px 30px 22px; background: var(--ink); color: #fff; }
+.phone-top i { width: 58px; height: 58px; border-radius: 50%; background: var(--idm); display: grid; place-items: center; font: 800 28px "Exo 2", sans-serif; color: var(--ink); font-style: normal; }
+.phone-top b { display: block; font: 700 28px "Exo 2", sans-serif; line-height: 1.1; }
+.phone-top span { font-size: 20px; opacity: .7; }
+.chat { display: grid; gap: 16px; align-content: start; padding: 30px 26px; flex: 1; background: var(--bg); }
+.chat li { max-width: 84%; padding: 16px 24px; border-radius: 28px; font-size: 28px; line-height: 1.25; background: #fff; border: 2px solid var(--line); border-bottom-left-radius: 6px; justify-self: start; }
+.chat li.me { justify-self: end; background: var(--itcc); color: #fff; border-color: var(--itcc); border-radius: 28px; border-bottom-right-radius: 6px; }
+.chat small { display: block; font-size: 19px; color: var(--muted); font-weight: 700; }
+.chat .me small { color: rgb(255 255 255 / .75); }
+.phone-in { margin: 0 22px 24px; padding: 16px 26px; border-radius: 99px; border: 2px solid var(--line); color: var(--muted); font-size: 24px; background: #fff; }
+
+/* ---------- 3. Fuentes dispersas */
+.scatter { position: relative; height: 780px; align-self: center; }
+.scatter svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #a9bbd6; stroke-width: 5; stroke-dasharray: 4 18; stroke-linecap: round; }
+.q { position: absolute; left: 290px; top: 300px; width: 130px; height: 130px; border-radius: 30px; background: var(--isc); color: #fff; display: grid; place-items: center; font: 800 88px "Exo 2", sans-serif; box-shadow: 0 0 0 12px #fff, 0 26px 40px -14px rgb(10 29 94 / .5); transform: rotate(-8deg); z-index: 3; }
+.src { position: absolute; font-size: 28px; line-height: 1.25; color: var(--ink); background: #fff; box-shadow: 0 26px 40px -22px rgb(10 29 94 / .5); }
+.src.web { left: 0; top: 10px; width: 460px; border-radius: 22px; border: 3px solid var(--ink); overflow: hidden; transform: rotate(-4deg); }
+.src.web b { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--ink); color: #fff; font: 400 20px var(--mono); }
+.src.web b::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--isc); box-shadow: 22px 0 var(--idm), 44px 0 var(--prof); margin-right: 48px; }
+.src.web p { padding: 20px 24px 24px; }
+.src.social { left: 420px; top: 150px; width: 400px; border-radius: 26px; padding: 24px; transform: rotate(5deg); border: 3px solid var(--itcc); }
+.src.social b { display: flex; align-items: center; gap: 14px; font: 700 22px "Exo 2", sans-serif; color: var(--muted); margin-bottom: 12px; }
+.src.social b::before { content: ""; width: 50px; height: 50px; border-radius: 50%; background: var(--itcc); }
+.src.social u { display: block; text-decoration: none; margin-top: 14px; font-size: 20px; color: var(--muted); }
+.src.paper { left: 30px; top: 430px; width: 370px; padding: 44px 28px 30px; background: #fdf0c0; transform: rotate(4deg); border-radius: 4px; }
+.src.paper::before { content: ""; position: absolute; left: 50%; top: 12px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: var(--isc); box-shadow: inset -5px -5px 0 rgb(0 0 0 / .18); }
+.src.paper b { display: block; font: 800 22px "Exo 2", sans-serif; letter-spacing: 2px; color: #6b5300; margin-bottom: 6px; }
+.src.talk { left: 440px; top: 520px; width: 390px; padding: 26px 30px; border-radius: 36px; border-bottom-left-radius: 6px; background: var(--ink); color: #fff; transform: rotate(-3deg); }
+
+/* ---------- 4. Costo: cifra y bitácora de errores */
+.big { font-family: "Exo 2", sans-serif; font-weight: 800; font-size: 270px; line-height: .86; letter-spacing: -9px; color: var(--idm); }
+.cite { margin-top: 24px; font-size: 24px; color: rgb(255 255 255 / .65); max-width: 760px; }
+.term { background: #050f38; border: 3px solid rgb(255 255 255 / .22); border-radius: 26px; overflow: hidden; box-shadow: 0 40px 70px -30px #000; }
+.term-bar { display: flex; align-items: center; gap: 12px; padding: 18px 24px; background: rgb(255 255 255 / .1); font: 400 22px var(--mono); color: rgb(255 255 255 / .7); }
+.term-bar::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--isc); box-shadow: 26px 0 var(--idm), 52px 0 var(--prof); margin-right: 58px; }
+.term ul { padding: 34px 34px 40px; display: grid; gap: 24px; font: 400 30px var(--mono); color: #fff; }
+.term li { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: baseline; }
+.term li b { color: var(--ink); background: var(--isc); padding: 2px 14px; border-radius: 8px; font-size: 22px; letter-spacing: 1px; color: #fff; }
+.term li.w b { background: var(--idm); color: var(--ink); }
+.term .prompt { color: var(--prof); }
+.term .prompt::after { content: "_"; }
+
+/* ---------- 5. Solución */
+.frame { border-radius: 24px; overflow: hidden; background: #fff; border: 4px solid var(--ink); box-shadow: 0 46px 80px -40px rgb(10 29 94 / .7); }
+.frame .bar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--ink); font: 400 20px var(--mono); color: rgb(255 255 255 / .75); }
+.frame .bar i { width: 15px; height: 15px; border-radius: 50%; background: var(--isc); }
+.frame .bar i:nth-child(2) { background: var(--idm); } .frame .bar i:nth-child(3) { background: var(--prof); margin-right: 16px; }
+.frame img { width: 100%; }
+
+/* ---------- 6. Ficha: nodos en un circuito */
+.list { display: grid; gap: 38px; position: relative; }
+.list::before { content: ""; position: absolute; left: 33px; top: 30px; bottom: 30px; width: 8px; border-radius: 9px; background: var(--sky-2); }
+.list li { display: grid; grid-template-columns: 74px 1fr; gap: 28px; align-items: center; font-size: 29px; line-height: 1.3; position: relative; }
+.list i { width: 74px; height: 74px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 800 34px "Exo 2", sans-serif; font-style: normal; box-shadow: 0 0 0 8px var(--bg); }
+.list b { display: block; font-family: "Exo 2", sans-serif; color: var(--ink); font-size: 38px; line-height: 1.15; }
+.shot { border-radius: 24px; overflow: hidden; border: 4px solid var(--ink); background: var(--sky); box-shadow: 0 40px 70px -40px rgb(10 29 94 / .7); transform: rotate(-2deg); }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+/* ---------- 7. Tarjetas tipo calcomanía */
+.polo { background: #fff; border-radius: 30px; padding: 18px 18px 30px; box-shadow: 0 34px 50px -26px rgb(10 29 94 / .55); align-self: center; }
+.polo .pic { height: 380px; border-radius: 18px; overflow: hidden; border-bottom: 14px solid var(--idm); }
+.polo:nth-child(2) .pic { border-color: var(--itcc); } .polo:nth-child(3) .pic { border-color: var(--isc); }
+.polo .pic img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.polo h3 { font-size: 42px; line-height: 1.1; margin: 24px 14px 10px; }
+.polo p { font-size: 28px; line-height: 1.32; margin: 0 14px; }
+.polo:nth-child(1) { transform: rotate(-3deg); } .polo:nth-child(2) { transform: rotate(1.5deg) translateY(-26px); } .polo:nth-child(3) { transform: rotate(-1.5deg); }
+
+/* ---------- 8. Tabla */
+table { border-collapse: collapse; width: 100%; font-size: 30px; background: #fff; border-radius: 24px; overflow: hidden; outline: 4px solid var(--ink); margin-top: 40px; }
+th, td { padding: 14px 20px; text-align: center; border-bottom: 2px solid var(--line); }
+thead th { font-family: "Exo 2", sans-serif; color: #fff; background: var(--ink); line-height: 1.15; padding-block: 20px; }
+tbody th { text-align: left; font-weight: 400; padding-left: 36px; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th.own { background: var(--idm); color: var(--ink); }
+td.own { background: #fdf0c0; font-weight: 700; color: var(--ink); }
+.y, .p, .no { display: inline-block; min-width: 130px; border-radius: 99px; padding: 2px 18px; }
+.y { background: #e4f3cf; color: #2c5206; font-weight: 700; } .p { background: #e3f1fb; color: #0f4f7c; } .no { color: var(--muted); }
+
+/* ---------- 9. Objetivo */
+.goal { font-size: 62px; line-height: 1.14; letter-spacing: -1.2px; font-weight: 700; max-width: 1220px; }
+.goal .hl { color: var(--idm); }
+
+/* ---------- 10. Método: tres chips */
+.ic { position: relative; background: #fff; border: 4px solid var(--ink); border-radius: 26px; padding: 36px 38px 40px; align-self: end; min-height: 420px; }
+.ic::before, .ic::after { content: ""; position: absolute; left: 44px; right: 44px; height: 26px; background: repeating-linear-gradient(90deg, var(--ink) 0 14px, transparent 14px 44px); }
+.ic::before { top: -30px; } .ic::after { bottom: -30px; }
+.ic .k { font: 800 104px/1 "Exo 2", sans-serif; letter-spacing: -3px; color: var(--itcc); margin-bottom: 14px; }
+.ic:nth-child(1) .k { color: #c99a00; } .ic:nth-child(3) .k { color: var(--isc); }
+.ic h3 { font-size: 42px; line-height: 1.1; margin-bottom: 12px; }
+.ic p { font-size: 28px; line-height: 1.34; }
+.ic .char { right: 6px; top: -246px; height: 254px; z-index: 1 !important; }
+
+/* ---------- 11. Ruta como pista de circuito */
+.road { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 70px; position: relative; }
+.road svg { position: absolute; left: 0; top: 0; width: 1700px; height: 200px; fill: none; stroke: var(--sky-2); stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; overflow: visible; }
+.road li { position: relative; padding: 70px 22px 0 0; font-size: 26px; line-height: 1.3; }
+.road li:nth-of-type(odd) { margin-top: 130px; }
+.road li::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 8px solid var(--sky-2); }
+.road .done::before { background: var(--prof); border-color: var(--prof); }
+.road .now::before { background: var(--idm); border-color: var(--idm); }
+.road b { display: block; font: 700 34px "Exo 2", sans-serif; color: var(--ink); margin-bottom: 6px; }
+.road .tag { display: inline-block; margin-bottom: 8px; padding: 0 14px; border-radius: 8px; font: 700 18px var(--mono); background: var(--sky); color: var(--ink); }
+.road .done .tag { background: #e4f3cf; color: #2c5206; } .road .now .tag { background: var(--idm); }
+.split-label { display: grid; grid-template-columns: 1fr 1fr; margin-top: auto; padding-bottom: 60px; font-family: "Exo 2", sans-serif; font-weight: 700; color: var(--muted); font-size: 25px; }
+
+/* ---------- 12. Cierre */
+.asks { display: grid; gap: 26px; max-width: 900px; }
+.asks div { padding: 26px 34px; border-radius: 26px; border: 3px solid rgb(255 255 255 / .25); background: rgb(255 255 255 / .06); }
+.asks h3 { font-size: 40px; margin-bottom: 6px; color: var(--idm) !important; }
+.asks p { font-size: 30px; line-height: 1.3; }
+.qr { justify-self: center; margin-top: 120px; padding: 30px 30px 26px; text-align: center; transform: rotate(4deg); width: 430px; }
+.qr img { width: 370px; height: 370px; }
+.qr b { display: block; font: 800 34px "Exo 2", sans-serif; color: var(--ink); margin-top: 12px; }
+.qr span { display: block; margin-top: 4px; font: 700 19px var(--mono); color: var(--royal); overflow-wrap: anywhere; line-height: 1.25; }
+.photo { position: absolute !important; left: 1400px; top: 56px; width: 350px; padding: 14px 14px 8px; transform: rotate(-6deg); z-index: 3 !important; }
+.photo img { width: 100%; border-radius: 16px; }
+.photo figcaption { font: 700 20px var(--mono); color: var(--royal); padding: 8px 6px 2px; }
+.final { font: 700 50px/1.1 "Exo 2", sans-serif; color: var(--idm) !important; max-width: 900px; margin-top: 34px; letter-spacing: -1px; }
+</style>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="slide navy cover" data-tr="none">
+  <div class="band y" style="top:270px"></div><div class="band b" style="top:520px"></div><div class="band r" style="top:770px"></div>
+  <svg class="trace" style="right:0;top:0;width:640px;height:300px" viewBox="0 0 640 300" aria-hidden="true">
+    <path pathLength="1" d="M640 50 H430 V130 H250"/><circle cx="250" cy="130" r="14"/>
+    <path pathLength="1" d="M640 110 H520 V210 H360"/><circle cx="360" cy="210" r="14"/>
+    <path pathLength="1" d="M640 170 H580 V270 H470"/><circle cx="470" cy="270" r="14"/>
+  </svg>
+  <img class="char " src="../assets/img/personaje-idm.webp" alt="" style="left:1470px;top:150px;height:450px">
+  <img class="char " src="../assets/img/personaje-itcc.webp" alt="" style="left:1150px;top:500px;height:430px">
+  <img class="char " src="../assets/img/personaje-isc.webp" alt="" style="left:1530px;top:610px;height:440px">
+  <div class="logo-pill"><img src="../assets/brand/fci-logo.png" alt="Facultad de Ciencias de la Información"><img class="u" src="../assets/brand/unacar-logo.png" alt="Universidad Autónoma del Carmen"><img class="i" src="../assets/brand/idm-logo.png" alt="Ingeniería en Diseño Multimedia"></div>
+  <p class="kick">&gt; Proyecto Multimedia I · Actividad 07 · Diciembre de 2026</p>
+  <h1>Los trámites de la FCI, explicados <em>paso a paso</em></h1>
+  <p class="official">Plataforma web de orientación en trámites académico-administrativos para estudiantes de la Facultad de Ciencias de la Información de la UNACAR</p>
+  <div class="authors sticker">
+    <p><img src="../assets/equipo/arthemisa.webp" alt=""><span><b>Arthemisa Nicte Ha Nettel Cabello</b>204058@mail.unacar.mx</span></p>
+    <p><img src="../assets/equipo/fatima.webp" alt=""><span><b>Fátima Gisell Castellanos Flores</b>180201@mail.unacar.mx</span></p>
+    <p><img src="../assets/equipo/cesar.webp" alt=""><span><b>Dr. César Octavio Guerra Guerrero</b>Asesor · cguerra@pampano.unacar.mx</span></p>
+  </div>
+</section>
+
+<!-- 2. El gancho -->
+<section class="slide" data-tr="pixels">
+  <div class="band soft2" style="top:330px;height:440px"></div>
+  <div class="bars ink" style="left:110px;top:120px;width:420px"><span><i style="width:55%"></i><i class="b" style="width:22%"></i></span><span><i style="width:34%"></i></span><span><i style="width:44%"></i><i class="b" style="width:30%"></i></span></div>
+  <img class="char " src="../assets/img/personaje-itcc.webp" alt="" style="left:880px;bottom:-80px;height:400px">
+  <div class="cols c2">
+    <div>
+      <span class="accent"></span>
+      <h2>«¿Y si mejor vamos a preguntar?»</h2>
+      <p class="sub">Cada semestre, una nueva generación vuelve a hacer las mismas preguntas.</p>
+    </div>
+    <div class="phone">
+      <div class="phone-top"><i>D</i><div><b>Dani</b><span>en línea</span></div></div>
+      <ul class="chat">
+        <li><small>Dani</small>oye, ¿ya cargaste prácticas profesionales?</li>
+        <li><small>Dani</small>no sé ni por dónde empezar</li>
+        <li class="me"><small>Luis</small>jaja yo tampoco</li>
+        <li class="me"><small>Luis</small>vi algo en Facebook pero era del año pasado</li>
+      </ul>
+      <div class="phone-in">Mensaje</div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark.png" alt="">Plataforma FCI</div><span class="n">2</span>
+</section>
+
+<!-- 3. El problema -->
+<section class="slide" data-tr="glitch">
+  <svg class="trace ink" style="right:0;top:0;width:520px;height:244px" viewBox="0 0 640 300" aria-hidden="true">
+    <path pathLength="1" d="M640 50 H430 V130 H250"/><circle cx="250" cy="130" r="14"/>
+    <path pathLength="1" d="M640 110 H520 V210 H360"/><circle cx="360" cy="210" r="14"/>
+    <path pathLength="1" d="M640 170 H580 V270 H470"/><circle cx="470" cy="270" r="14"/>
+  </svg>
+  <div class="cols c2">
+    <div>
+      <span class="accent r"></span>
+      <p class="kick">// error 404: canal único no encontrado</p>
+      <h2>La información existe, pero está dispersa</h2>
+      <p class="sub">No falta información. Falta un canal único, vigente y comprensible para el estudiante.</p>
+    </div>
+    <div class="scatter">
+      <svg viewBox="0 0 840 780" aria-hidden="true"><path d="M230 150 L380 350"/><path d="M620 300 L440 380"/><path d="M220 520 L370 420"/><path d="M620 600 L430 430"/></svg>
+      <div class="q">?</div>
+      <div class="src web"><b>unacar.mx</b><p>Sitios institucionales que remiten a otros portales</p></div>
+      <div class="src social"><b>Facultad · hace 1 año</b>Publicaciones en redes sociales<u>148 reacciones · 32 comentarios</u></div>
+      <div class="src paper"><b>AVISO</b>Avisos impresos en la facultad</div>
+      <div class="src talk">Pláticas de pasillo entre compañeros</div>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark.png" alt="">Plataforma FCI</div><span class="n">3</span>
+</section>
+
+<!-- 4. El costo -->
+<section class="slide navy" data-tr="shutter">
+  <div class="band deep" style="top:560px;height:700px"></div>
+  <svg class="trace" style="right:0;top:0;width:560px;height:262px" viewBox="0 0 640 300" aria-hidden="true">
+    <path pathLength="1" d="M640 50 H430 V130 H250"/><circle cx="250" cy="130" r="14"/>
+    <path pathLength="1" d="M640 110 H520 V210 H360"/><circle cx="360" cy="210" r="14"/>
+    <path pathLength="1" d="M640 170 H580 V270 H470"/><circle cx="470" cy="270" r="14"/>
+  </svg>
+  <div class="cols c2" style="gap:90px">
+    <div>
+      <p class="kick">&gt; tiempo_de_espera</p>
+      <p class="big">2 a 3</p>
+      <h2 style="margin-top:14px;font-size:66px">meses para liberar el servicio social</h2>
+      <p class="cite">Facultad de Ciencias Políticas y Relaciones Internacionales, UANL, antes de simplificar el procedimiento (Hernández-Ortega et al., 2019).</p>
+      <p class="ref" style="margin-top:18px;max-width:760px">Hernández-Ortega, C., González-Lozano, C. I., &amp; Montemayor-Fuentes, B. (2019). La simplificación en el procedimiento de servicio social. <i>Política, Globalidad y Ciudadanía, 5</i>(10), 80–96. https://doi.org/10.29105/pgc5.10-4</p>
+    </div>
+    <div class="term">
+      <div class="term-bar">lo_que_cuesta_no_saber.log</div>
+      <ul>
+        <li><b>ERROR</b>Documentos con errores</li>
+        <li><b>ERROR</b>Plazos vencidos</li>
+        <li><b>ERROR</b>Vueltas entre oficinas</li>
+        <li class="w"><b>BUCLE</b>Las mismas preguntas en ventanilla, cada periodo</li>
+        <li><span class="prompt">&gt;</span><span></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark-white.png" alt="">Plataforma FCI</div><span class="n">4</span>
+</section>
+
+<!-- 5. La solución -->
+<section class="slide" data-tr="scan">
+  <div class="band b" style="top:430px;height:300px"></div><div class="band y" style="top:730px;height:110px"></div>
+  <img class="char " src="../assets/img/personaje-idm.webp" alt="" style="left:1490px;bottom:-90px;height:390px">
+  <div class="cols" style="grid-template-columns:.8fr 1fr">
+    <div>
+      <span class="accent b"></span>
+      <h2>Una plataforma web pensada desde el estudiante</h2>
+      <p class="sub">Qué hacer, en qué orden, con qué documentos y a dónde ir.</p>
+      <div class="pills"><span>Un solo lugar</span><span>Sin iniciar sesión</span><span>Paso a paso</span></div>
+    </div>
+    <figure class="frame" data-video="media/prototipo.mp4">
+      <div class="bar"><i></i><i></i><i></i>plataforma-fci / prototipo 1</div>
+      <img src="../assets/img/tramites-escritorio-full.webp" alt="Pantalla del prototipo: sección Trámites paso a paso con el trámite de Servicio Social abierto.">
+    </figure>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark.png" alt="">Plataforma FCI</div><span class="n">5</span>
+</section>
+
+<!-- 6. La ficha -->
+<section class="slide" data-tr="zoom">
+  <div class="band soft" style="top:420px;height:520px"></div>
+  <span class="accent"></span>
+  <h2>Cada trámite, con la misma ficha</h2>
+  <div class="cols c2">
+    <figure class="shot" style="height:560px"><img src="../assets/img/ficha-tramite-full.webp" alt="Ficha del trámite de Servicio Social: cinco pasos numerados, documentos y dónde acudir."></figure>
+    <ul class="list">
+      <li data-step="1"><i>1</i><div><b>Requisitos y documentos</b>Para llegar con todo a la primera.</div></li>
+      <li data-step="2"><i>2</i><div><b>Pasos en diagrama de flujo</b>El proceso en orden, con sus plazos.</div></li>
+      <li data-step="3"><i>3</i><div><b>Oficina, croquis y contacto</b>Con quién ir y cómo llegar.</div></li>
+      <li data-step="4"><i>4</i><div><b>Fecha de validación</b>Revisada por el área responsable.</div></li>
+    </ul>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark.png" alt="">Plataforma FCI</div><span class="n">6</span>
+</section>
+
+<!-- 7. Más que fichas -->
+<section class="slide navy" data-tr="bands">
+  <div class="band deep" style="top:330px;height:560px"></div>
+  <svg class="trace" style="right:0;top:0;width:520px;height:244px" viewBox="0 0 640 300" aria-hidden="true">
+    <path pathLength="1" d="M640 50 H430 V130 H250"/><circle cx="250" cy="130" r="14"/>
+    <path pathLength="1" d="M640 110 H520 V210 H360"/><circle cx="360" cy="210" r="14"/>
+    <path pathLength="1" d="M640 170 H580 V270 H470"/><circle cx="470" cy="270" r="14"/>
+  </svg>
+  <span class="accent g"></span>
+  <h2>El prototipo ya explora tres apoyos más</h2>
+  <div class="cols c3" style="gap:54px;color:var(--body)">
+    <div class="polo"><div class="pic"><img src="../assets/img/buscador-full.webp" alt="Buscador del prototipo abierto, con accesos rápidos a la visita en 3D, Mi avance, Servicio Social y un laboratorio."></div><h3 style="color:var(--ink)">Buscador</h3><p>Con Ctrl + K buscas una materia, sala, trámite o club.</p></div>
+    <div class="polo"><div class="pic"><img src="../assets/img/croquis-full.webp" alt="Croquis en tres dimensiones del edificio de la facultad." style="object-position:18% 60%"></div><h3 style="color:var(--ink)">Croquis del edificio</h3><p>Buscas una sala y ves cómo llegar, piso por piso.</p></div>
+    <div class="polo"><div class="pic"><img src="../assets/img/tips-full.webp" alt="Consejos de estudiantes en burbujas de chat." style="object-position:left 16%"></div><h3 style="color:var(--ink)">Consejos de estudiantes</h3><p>Lo que a otros les hubiera gustado saber antes.</p></div>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark-white.png" alt="">Plataforma FCI</div><span class="n">7</span>
+</section>
+
+<!-- 8. Diferencial -->
+<section class="slide" data-tr="terminal">
+  <span class="accent r"></span>
+  <h2>¿Esto no existe ya? Revisamos once trabajos</h2>
+  <table>
+    <thead><tr><th style="text-align:left;padding-left:36px">Los tres productos más cercanos</th><th>Trámites escolares, UV</th><th>FACICO, UV</th><th>SIAE, UNAM</th><th class="own">Plataforma FCI</th></tr></thead>
+    <tbody>
+      <tr><th>Nivel de facultad</th><td><span class="no">No</span></td><td><span class="y">Sí</span></td><td><span class="no">No</span></td><td class="own">Sí</td></tr>
+      <tr><th>Varios trámites en un sitio</th><td><span class="y">Sí</span></td><td><span class="p">Parcial</span></td><td><span class="p">Parcial</span></td><td class="own">Sí</td></tr>
+      <tr><th>Por etapa de la carrera</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="own">Sí</td></tr>
+      <tr><th>Diagramas de flujo y croquis</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="own">Sí</td></tr>
+      <tr><th>Sin inicio de sesión</th><td><span class="y">Sí</span></td><td><span class="y">Sí</span></td><td><span class="p">Parcial</span></td><td class="own">Sí</td></tr>
+      <tr><th>Evaluado con estudiantes</th><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td><td class="own">Sí</td></tr>
+    </tbody>
+  </table>
+  <p class="ref" style="margin-top:24px">Universidad Veracruzana. (2026). <i>Trámites escolares</i>. https://www.uv.mx/estudiantes/tramites-escolares/tramites-escolares-total/ · Universidad Veracruzana, Facultad de Ciencias y Técnicas de la Comunicación. (2026). <i>Seguro facultativo</i>. https://uv.mx/veracruz/fcc/seguro-facultativo · Universidad Nacional Autónoma de México, Dirección General de Administración Escolar. (s.f.). <i>SIAE: Sistema Integral de Administración Escolar</i>. https://www.dgae-siae.unam.mx/ · Comparativa de elaboración propia.</p>
+  <div class="mark"><img src="../assets/brand/fci-mark.png" alt="">Plataforma FCI</div><span class="n">8</span>
+</section>
+
+<!-- 9. Objetivo -->
+<section class="slide navy" data-tr="pixels">
+  <div class="band r" style="top:700px;height:150px"></div><div class="band b" style="top:850px;height:150px"></div><div class="band y" style="top:1000px;height:150px"></div>
+  <svg class="trace" style="right:0;top:0;width:560px;height:262px" viewBox="0 0 640 300" aria-hidden="true">
+    <path pathLength="1" d="M640 50 H430 V130 H250"/><circle cx="250" cy="130" r="14"/>
+    <path pathLength="1" d="M640 110 H520 V210 H360"/><circle cx="360" cy="210" r="14"/>
+    <path pathLength="1" d="M640 170 H580 V270 H470"/><circle cx="470" cy="270" r="14"/>
+  </svg>
+  <div class="bars" style="right:120px;top:300px;width:380px"><span><i style="width:60%"></i><i class="b" style="width:24%"></i></span><span><i style="width:38%"></i><i class="y" style="width:18%"></i></span><span><i style="width:50%"></i></span></div>
+  <img class="char " src="../assets/img/personaje-isc.webp" alt="" style="left:1330px;bottom:-40px;height:530px">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <span class="accent"></span>
+    <p class="kick">&gt; objetivo_general</p>
+    <h2 class="goal">Desarrollar una plataforma web, con arquitectura de información e interfaz <span class="hl">validadas con usuarios</span>, para que cada estudiante consulte <span class="hl">por su cuenta</span> los requisitos, pasos, plazos y oficinas de sus trámites.</h2>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark-white.png" alt="">Plataforma FCI</div><span class="n">9</span>
+</section>
+
+<!-- 10. Método -->
+<section class="slide" data-tr="scan">
+  <div class="band soft2" style="top:520px;height:560px"></div>
+  <span class="accent b"></span>
+  <h2 style="max-width:none">Lo diseñamos con quienes lo van a usar</h2>
+  <div class="cols c3" style="gap:54px;padding-bottom:70px">
+    <div class="ic"><img class="char " src="../assets/img/personaje-idm.webp" alt="" style=""><p class="k" data-count="60">60</p><h3>Diagnosticar</h3><p>Cuestionario en línea a estudiantes de IDM, ISC e ITCC: 20 por programa.</p></div>
+    <div class="ic"><img class="char " src="../assets/img/personaje-isc.webp" alt="" style=""><p class="k" data-count="15">15</p><h3>Organizar y validar</h3><p>Card sorting con estudiantes y entrevistas en tres áreas responsables.</p></div>
+    <div class="ic"><img class="char " src="../assets/img/personaje-itcc.webp" alt="" style=""><p class="k">9 × 2</p><h3>Probar</h3><p>Nueve estudiantes en cada una de las dos rondas de pruebas de usabilidad.</p></div>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark.png" alt="">Plataforma FCI</div><span class="n">10</span>
+</section>
+
+<!-- 11. Ruta -->
+<section class="slide" data-tr="shutter">
+  <svg class="trace ink" style="right:0;top:0;width:480px;height:225px" viewBox="0 0 640 300" aria-hidden="true">
+    <path pathLength="1" d="M640 50 H430 V130 H250"/><circle cx="250" cy="130" r="14"/>
+    <path pathLength="1" d="M640 110 H520 V210 H360"/><circle cx="360" cy="210" r="14"/>
+    <path pathLength="1" d="M640 170 H580 V270 H470"/><circle cx="470" cy="270" r="14"/>
+  </svg>
+  <span class="accent g"></span>
+  <h2>Hoy es un prototipo; en mayo de 2027, la plataforma completa</h2>
+  <ol class="road">
+    <svg viewBox="0 0 1700 200" aria-hidden="true"><path pathLength="1" d="M22 152 H164 V22 H447 V152 H730 V22 H1014 V152 H1297 V22 H1439"/></svg>
+    <li class="done"><span class="tag">OK</span><b>Oct 2026</b>Reunión con directivos y Capítulo I</li>
+    <li class="done"><span class="tag">OK</span><b>Nov 2026</b>Capítulo II y estado del arte</li>
+    <li class="now"><span class="tag">EN CURSO</span><b>Dic 2026</b>Cuestionario abierto (8 de 60), prototipo 1 y difusión</li>
+    <li><span class="tag">2027</span><b>Feb 2027</b>Cierre del cuestionario y arquitectura de información</li>
+    <li><span class="tag">2027</span><b>Abr 2027</b>Ocho fichas validadas por su área</li>
+    <li><span class="tag">2027</span><b>May 2027</b>Pruebas con usuarios y entrega final</li>
+  </ol>
+  <div class="split-label"><span>Proyecto Multimedia I: planeación y diagnóstico</span><span>Proyecto Multimedia II: diseño, producción y pruebas (fechas tentativas)</span></div>
+  <div class="mark"><img src="../assets/brand/fci-mark.png" alt="">Plataforma FCI</div><span class="n">11</span>
+</section>
+
+<!-- 12. Llamado a la acción -->
+<section class="slide navy" data-tr="bands">
+  <div class="band y" style="top:500px;height:180px"></div><div class="band b" style="top:680px;height:180px"></div><div class="band r" style="top:860px;height:180px"></div>
+  <figure class="photo sticker"><img src="media/equipo.webp" alt="Las dos integrantes del equipo revisando sus teléfonos afuera de la facultad."><figcaption>&gt; el_equipo.jpg</figcaption></figure>
+  <span class="accent"></span>
+  <h2 style="font-size:66px;max-width:1280px;white-space:nowrap">Para terminarla necesitamos dos cosas</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:60px;align-items:start;margin-top:44px">
+    <div>
+      <div class="asks">
+        <div><h3>Estudiantes</h3><p>Cuéntennos qué trámite les costó más y qué consejo le darían a quien va empezando.</p></div>
+        <div><h3>Coordinaciones y áreas</h3><p>Ayúdennos a validar la información de sus trámites.</p></div>
+      </div>
+      <p class="d final" data-step="1">Que lo único difícil de la universidad sea lo que vale la pena.</p>
+      <p class="ref" style="margin-top:20px;max-width:880px">Uso de IA: Claude (Anthropic) apoyó la estructura, la redacción y la maquetación de esta presentación; el equipo elaboró las ilustraciones, la fotografía y la identidad visual, y revisó el contenido y las cifras. Capturas y video del prototipo desarrollado por el equipo.</p>
+    </div>
+    <div class="qr sticker">
+      <img src="../assets/img/qr-sitio.svg" alt="Código QR al sitio web del proyecto">
+      <b>Conozcan el proyecto</b><span id="url"></span>
+    </div>
+  </div>
+  <div class="mark"><img src="../assets/brand/fci-mark-white.png" alt="">Plataforma FCI</div><span class="n">12</span>
+</section>
+
+<script src="../assets/config.js"></script>
+<script>document.getElementById("url").textContent = (window.PROYECTO.siteUrl || "").replace(/^https?:\/\//, "").replace(/\/$/, "");</script>
+<script src="deck.js" defer></script>
+</body>
+</html>
